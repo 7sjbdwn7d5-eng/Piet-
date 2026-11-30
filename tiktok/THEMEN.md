@@ -24,7 +24,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Story: Ein Pirat in der Karibik um 1700 (gewählter Kapitän, Skorbut) → `pirat/`
 - [x] Ein Tag als Astronaut auf der ISS (16 Sonnenaufgänge, Urin wird Trinkwasser) → `iss/`
 - [x] Die letzten Stunden der Titanic (2 Stunden 40 Minuten, Minute für Minute) → `titanic/`
-- [ ] Ein Tag als Ritter im Mittelalter (Rüstung 20–25 kg, Knappe)
+- [x] Ein Tag als Ritter im Mittelalter (Rüstung 20–25 kg, Knappe) → `ritter/`
 - [ ] Ein Tag als Wikinger
 - [ ] Ein Tag als Samurai im alten Japan
 - [ ] Ein Tag als Steinzeitmensch
