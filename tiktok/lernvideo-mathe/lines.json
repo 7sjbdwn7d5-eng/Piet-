@@ -1,0 +1,146 @@
+[
+ [
+  0.3,
+  "Mathe, ganz einfach erklärt. Drei Themen für deine Klausur: Integrale mit e-Funktionen, Gleichungen mit Sinus und Kosinus, und verschobene Sinuskurven.",
+  "MATHE, GANZ EINFACH ERKLÄRT. DREI THEMEN: *INTEGRALE*, *SINUS UND KOSINUS*, *VERSCHOBENE KURVEN*.",
+  "intro"
+ ],
+ [
+  10.12,
+  "Teil eins. Du sollst ein Integral berechnen, zum Beispiel von zwei x minus fünf, mal e hoch drei x. Dafür brauchst du zuerst eine Stammfunktion. Das ist eine Funktion F, deren Ableitung genau f ist.",
+  "TEIL 1. INTEGRAL BERECHNEN. DAFÜR BRAUCHST DU ZUERST EINE *STAMMFUNKTION*. EINE FUNKTION F, DEREN ABLEITUNG GENAU F IST.",
+  "i1"
+ ],
+ [
+  23.24,
+  "Der Trick heißt Formansatz. Die Stammfunktion sieht fast genauso aus wie f: Klammer mal e-Funktion. Nur stehen in der Klammer unbekannte Zahlen, a und b.",
+  "DER TRICK HEISST *FORMANSATZ*. DIE STAMMFUNKTION SIEHT FAST GENAUSO AUS: KLAMMER MAL E-FUNKTION. MIT UNBEKANNTEN ZAHLEN *A* UND *B*.",
+  "i2"
+ ],
+ [
+  33.22,
+  "Jetzt leitest du F ab, mit der Produktregel: Erstes abgeleitet mal Zweites, plus Erstes mal Zweites abgeleitet.",
+  "JETZT LEITEST DU F AB, MIT DER *PRODUKTREGEL*: ERSTES ABGELEITET MAL ZWEITES, PLUS ERSTES MAL ZWEITES ABGELEITET.",
+  "i3"
+ ],
+ [
+  40.19,
+  "a x plus b abgeleitet ist einfach a. Und e hoch drei x abgeleitet ist drei mal e hoch drei x. Die Drei kommt aus dem Exponenten nach vorne.",
+  "AX + B ABGELEITET IST EINFACH *A*. E HOCH 3X ABGELEITET IST *3 MAL* E HOCH 3X. DIE DREI KOMMT NACH VORNE.",
+  "i4"
+ ],
+ [
+  49.57,
+  "Dann klammerst du e hoch drei x aus. In der Klammer bleibt übrig: drei a x, plus a, plus drei b.",
+  "DANN KLAMMERST DU E HOCH 3X *AUS*. IN DER KLAMMER BLEIBT: 3AX + A + 3B.",
+  "i5"
+ ],
+ [
+  56.43,
+  "Jetzt vergleichst du mit f. Bei f steht vor dem x eine Zwei. Also gilt: drei a gleich zwei. Durch drei teilen: a gleich zwei Drittel.",
+  "JETZT *VERGLEICHST* DU MIT F. VOR DEM X STEHT EINE ZWEI. ALSO 3A = 2. DURCH DREI: *A = 2/3*.",
+  "i6"
+ ],
+ [
+  65.08,
+  "Die Zahl ohne x ist bei f minus fünf. Also gilt: a plus drei b gleich minus fünf. a einsetzen und umstellen. Ergebnis: b gleich minus siebzehn Neuntel.",
+  "DIE ZAHL OHNE X IST MINUS FÜNF. ALSO A + 3B = -5. EINSETZEN UND UMSTELLEN: *B = -17/9*.",
+  "i7"
+ ],
+ [
+  75.31,
+  "Jetzt hast du die Stammfunktion. Für das Integral setzt du zuerst die obere Grenze ein, dann die untere, und rechnest oben minus unten.",
+  "JETZT HAST DU DIE *STAMMFUNKTION*. OBERE GRENZE EINSETZEN, UNTERE GRENZE EINSETZEN, *OBEN MINUS UNTEN*.",
+  "i8"
+ ],
+ [
+  83.35,
+  "Zwei Tipps. E hoch null ist immer eins. Und bei einfachem e hoch k x ist die Stammfunktion: eins durch k, mal e hoch k x.",
+  "ZWEI TIPPS. *E HOCH 0 = 1*. UND BEI E HOCH KX IST DIE STAMMFUNKTION: *1/K* MAL E HOCH KX.",
+  "i9"
+ ],
+ [
+  91.73,
+  "Teil zwei: Sinus und Kosinus. Am Einheitskreis ist der Sinus die Höhe und der Kosinus die Breite. Ein ganzer Kreis sind dreihundertsechzig Grad, im Bogenmaß zwei Pi.",
+  "TEIL 2: SINUS UND KOSINUS. SINUS IST DIE *HÖHE*, KOSINUS DIE *BREITE*. EIN KREIS: 360 GRAD = *2 PI*.",
+  "s1"
+ ],
+ [
+  103.17,
+  "Die wichtigsten Werte: Sinus von null ist null. Sinus von Pi halbe ist eins. Sinus von Pi ist wieder null. Der Kosinus ist dieselbe Kurve, nur um Pi halbe verschoben.",
+  "WICHTIGE WERTE: SIN(0) = 0. SIN(PI/2) = *1*. SIN(PI) = 0. KOSINUS: DIESELBE KURVE, UM PI/2 *VERSCHOBEN*.",
+  "s2"
+ ],
+ [
+  114.63,
+  "Jetzt eine Gleichung, zum Beispiel Sinus x gleich null Komma fünf. Im Taschenrechner nimmst du Sinus hoch minus eins. Ergebnis: Pi Sechstel, ungefähr null Komma fünf zwei.",
+  "GLEICHUNG: SIN X = 0,5. TASCHENRECHNER: *SIN HOCH -1*. ERGEBNIS: *PI/6*, UNGEFÄHR 0,52.",
+  "s3"
+ ],
+ [
+  125.45,
+  "Aber Achtung: Es gibt immer eine zweite Lösung! Beim Sinus rechnest du Pi minus die erste Lösung. Hier also fünf Sechstel Pi.",
+  "ACHTUNG: ES GIBT IMMER EINE *ZWEITE LÖSUNG*! BEIM SINUS: *PI MINUS* DIE ERSTE. HIER: 5/6 PI.",
+  "s4"
+ ],
+ [
+  133.16,
+  "Beim Kosinus ist die zweite Lösung: zwei Pi minus die erste Lösung.",
+  "BEIM KOSINUS: *2 PI MINUS* DIE ERSTE LÖSUNG.",
+  "s5"
+ ],
+ [
+  137.54,
+  "Und weil sich die Kurve alle zwei Pi wiederholt, schreibst du hinten immer plus k mal zwei Pi dran. Dabei ist k eine ganze Zahl.",
+  "DIE KURVE WIEDERHOLT SICH ALLE 2 PI. ALSO IMMER *+ K MAL 2 PI* DRANSCHREIBEN. K IST EINE GANZE ZAHL.",
+  "s6"
+ ],
+ [
+  145.46,
+  "Zwei Sonderfälle zum Merken: Sinus x gleich null hat die Lösungen k mal Pi. Kosinus x gleich null hat die Lösungen Pi halbe plus k mal Pi.",
+  "SONDERFÄLLE: SIN X = 0: *X = K MAL PI*. COS X = 0: *X = PI/2 + K MAL PI*.",
+  "s7"
+ ],
+ [
+  154.47,
+  "Teil drei: verschobene Kurven. Die allgemeine Form ist: f von x gleich a mal Sinus von b mal Klammer x minus c, plus d. Jeder Buchstabe macht etwas anderes.",
+  "TEIL 3: VERSCHOBENE KURVEN. F(X) = A MAL SIN(B(X - C)) + D. JEDER BUCHSTABE MACHT *ETWAS ANDERES*.",
+  "t1"
+ ],
+ [
+  165.35,
+  "a ist die Amplitude, also wie hoch die Welle wird. Ist a negativ, wird die Kurve an der x-Achse gespiegelt.",
+  "*A* IST DIE *AMPLITUDE*: WIE HOCH DIE WELLE WIRD. IST A NEGATIV, WIRD SIE *GESPIEGELT*.",
+  "t2"
+ ],
+ [
+  171.9,
+  "b ändert die Periode, also die Länge einer Welle. Neue Periode: zwei Pi geteilt durch b. Bei b gleich zwei ist eine Welle nur noch Pi lang.",
+  "*B* ÄNDERT DIE *PERIODE*. NEUE PERIODE: *2 PI GETEILT DURCH B*. BEI B = 2 NUR NOCH PI LANG.",
+  "t3"
+ ],
+ [
+  180.86,
+  "c verschiebt die Kurve nach links oder rechts. Minus in der Klammer heißt nach rechts, Plus heißt nach links. Wichtig: Vorher das b ausklammern!",
+  "*C* VERSCHIEBT NACH LINKS ODER RECHTS. *MINUS* = RECHTS, *PLUS* = LINKS. VORHER *B AUSKLAMMERN*!",
+  "t4"
+ ],
+ [
+  189.39,
+  "Und d verschiebt die ganze Kurve nach oben oder nach unten.",
+  "UND *D* VERSCHIEBT NACH *OBEN* ODER *UNTEN*.",
+  "t5"
+ ],
+ [
+  193.01,
+  "Beim Zeichnen gehst du Schritt für Schritt vor. Beispiel: zwei mal Sinus von x plus Pi, plus eins. Erst um Pi nach links, dann Amplitude zwei, dann eins nach oben.",
+  "SCHRITT FÜR SCHRITT. BEISPIEL: 2 SIN(X + PI) + 1. ERST *NACH LINKS*, DANN *AMPLITUDE 2*, DANN *NACH OBEN*.",
+  "t6"
+ ],
+ [
+  203.48,
+  "Deine Checkliste: Integral mit Formansatz und Produktregel. Bei Sinus und Kosinus immer die zweite Lösung und plus k mal zwei Pi. Und bei Kurven a, b, c und d prüfen. Viel Erfolg!",
+  "CHECKLISTE: *FORMANSATZ*. *ZWEITE LÖSUNG* + K MAL 2 PI. *A, B, C, D* PRÜFEN. VIEL ERFOLG!",
+  "outro"
+ ]
+]
