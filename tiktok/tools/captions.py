@@ -18,7 +18,7 @@ for i, L in enumerate(lines):
     nxt = lines[i + 1][0] if i + 1 < len(lines) else dur + 1
     segs = [(max(s[0], start), min(s[1], nxt - 0.1)) for s in speech if s[1] > start + 0.05 and s[0] < nxt - 0.1]
     segs = [s for s in segs if s[1] - s[0] > 0.08]
-    phrases = [p.strip() for p in re.findall(r"[^.,?!:]+[.,?!:]*", cap) if p.strip()]
+    phrases = [p.strip() for p in re.findall(r"(?:\d[.,]\d|[^.,?!:])+[.,?!:]*", cap) if p.strip()]
     if not segs: continue
     if len(segs) == len(phrases): spans = segs
     else:   # proportional verteilen

@@ -1,0 +1,134 @@
+[
+ [
+  0.3,
+  "Die Klausuraufgaben, Schritt für Schritt erklärt. Mit genau den gleichen Zahlen.",
+  "DIE KLAUSURAUFGABEN, *SCHRITT FÜR SCHRITT*. MIT DEN *GLEICHEN ZAHLEN*.",
+  "intro"
+ ],
+ [
+  5.14,
+  "Aufgabe eins a. Das Integral von eins bis null von e hoch zwei x. Bei e hoch k x ist die Stammfunktion: eins durch k, mal e hoch k x. Hier also ein halb mal e hoch zwei x.",
+  "AUFGABE 1A. BEI E HOCH KX IST DIE STAMMFUNKTION *1/K* MAL E HOCH KX. HIER: *½ MAL E HOCH 2X*.",
+  "a1a"
+ ],
+ [
+  17.08,
+  "Jetzt oben minus unten. Oben steht die Null: ein halb mal e hoch null, also ein halb. Unten steht die Eins: ein halb mal e hoch zwei. Ergebnis: ein halb minus ein halb e hoch zwei.",
+  "OBEN MINUS UNTEN. OBEN NULL: *½*. UNTEN EINS: ½ E². ERGEBNIS: *½ – ½ E²*.",
+  "a1a2"
+ ],
+ [
+  29.27,
+  "Aufgabe eins b. Das Integral von null bis Pi von Sinus x. Die Stammfunktion ist minus Kosinus x, denn minus Kosinus abgeleitet ergibt Sinus.",
+  "AUFGABE 1B. STAMMFUNKTION: *MINUS KOSINUS X*. DENN MINUS COS ABGELEITET ERGIBT SIN.",
+  "a1b"
+ ],
+ [
+  38.9,
+  "Einsetzen: minus Kosinus von Pi, minus, minus Kosinus von null. Kosinus von Pi ist minus eins. Kosinus von null ist eins. Also eins plus eins. Ergebnis: zwei.",
+  "COS(PI) = *–1*. COS(0) = *1*. ALSO 1 + 1. ERGEBNIS: *2*.",
+  "a1b2"
+ ],
+ [
+  50.47,
+  "Aufgabe zwei a. Sinus x gleich null. Die Sinuskurve ist bei null, Pi, zwei Pi und so weiter null. Also x gleich k mal Pi.",
+  "AUFGABE 2A. SIN X = 0 BEI 0, PI, 2 PI … ALSO *X = K MAL PI*.",
+  "a2a"
+ ],
+ [
+  59.52,
+  "Aufgabe zwei b. Kosinus x gleich minus eins. Das ist der tiefste Punkt der Kosinuskurve, bei Pi. Es gibt nur diese eine Stelle pro Periode. Also x gleich Pi plus k mal zwei Pi.",
+  "AUFGABE 2B. COS X = –1: DER *TIEFSTE PUNKT*, BEI PI. ALSO *X = PI + K MAL 2 PI*.",
+  "a2b"
+ ],
+ [
+  71.19,
+  "Aufgabe drei. Die Stammfunktion von zwei x minus fünf, mal e hoch ein halb x. Formansatz: a x plus b, mal e hoch ein halb x.",
+  "AUFGABE 3. *FORMANSATZ*: (AX + B) MAL E HOCH ½X.",
+  "a3a"
+ ],
+ [
+  80.07,
+  "Mit der Produktregel ableiten und e ausklammern. In der Klammer steht dann: ein halb a x, plus a, plus ein halb b.",
+  "PRODUKTREGEL, E AUSKLAMMERN. IN DER KLAMMER: *½AX + A + ½B*.",
+  "a3b"
+ ],
+ [
+  87.7,
+  "Jetzt vergleichen. Vor dem x: ein halb a gleich zwei, also a gleich vier. Ohne x: vier plus ein halb b gleich minus fünf, also b gleich minus achtzehn.",
+  "VERGLEICHEN: ½A = 2, ALSO *A = 4*. 4 + ½B = –5, ALSO *B = –18*.",
+  "a3c"
+ ],
+ [
+  98.24,
+  "Die Stammfunktion ist also: vier x minus achtzehn, mal e hoch ein halb x.",
+  "STAMMFUNKTION: *(4X – 18) MAL E HOCH ½X*.",
+  "a3d"
+ ],
+ [
+  103.23,
+  "Aufgabe vier a. Das Integral von eins bis zwei von e hoch x minus e hoch minus x. Die Stammfunktion ist e hoch x plus e hoch minus x.",
+  "AUFGABE 4A. STAMMFUNKTION: *E HOCH X + E HOCH –X*.",
+  "a4a"
+ ],
+ [
+  113.03,
+  "Einsetzen, oben minus unten: e hoch zwei plus e hoch minus zwei, minus e, minus e hoch minus eins. Das sind ungefähr vier Komma vier vier.",
+  "EINSETZEN: *E² + E⁻² – E – E⁻¹*. UNGEFÄHR *4,44*.",
+  "a4a2"
+ ],
+ [
+  122.31,
+  "Aufgabe vier b. Das Integral von zwei bis null von x minus sieben, mal e hoch minus zwei x. Formansatz: a x plus b, mal e hoch minus zwei x.",
+  "AUFGABE 4B. FORMANSATZ: *(AX + B) MAL E HOCH –2X*.",
+  "a4b1"
+ ],
+ [
+  132.34,
+  "Ableiten. Die Minus zwei aus dem Exponenten kommt mit in die Klammer: minus zwei a x, plus a, minus zwei b.",
+  "ABLEITEN. IN DER KLAMMER: *–2AX + A – 2B*.",
+  "a4b2"
+ ],
+ [
+  139.55,
+  "Vor dem x: minus zwei a gleich eins, also a gleich minus null Komma fünf. Ohne x: a minus zwei b gleich minus sieben, also b gleich drei Komma zwei fünf.",
+  "–2A = 1, ALSO *A = –0,5*. A – 2B = –7, ALSO *B = 3,25*.",
+  "a4b3"
+ ],
+ [
+  149.85,
+  "Einsetzen. Oben, bei null: drei Komma zwei fünf. Unten, bei zwei: zwei Komma zwei fünf mal e hoch minus vier. Ergebnis: drei Komma zwei fünf minus zwei Komma zwei fünf e hoch minus vier.",
+  "OBEN: *3,25*. UNTEN: 2,25 MAL E⁻⁴. ERGEBNIS: *3,25 – 2,25 E⁻⁴*.",
+  "a4b4"
+ ],
+ [
+  162.93,
+  "Aufgabe fünf a. Sinus x gleich minus null Komma fünf. Taschenrechner: x eins gleich minus Pi Sechstel. Zweite Lösung: Pi minus x eins, also sieben Sechstel Pi. Beide plus k mal zwei Pi.",
+  "AUFGABE 5A. X1 = *–PI/6*. ZWEITE LÖSUNG: PI – X1 = *7/6 PI*. PLUS K MAL 2 PI.",
+  "a5a"
+ ],
+ [
+  176.19,
+  "Aufgabe fünf b. Kosinus x gleich null Komma neun. Taschenrechner: x eins ungefähr null Komma vier fünf. Zweite Lösung: zwei Pi minus x eins, ungefähr fünf Komma acht drei. Beide plus k mal zwei Pi.",
+  "AUFGABE 5B. X1 ≈ *0,45*. ZWEITE LÖSUNG: 2 PI – X1 ≈ *5,83*. PLUS K MAL 2 PI.",
+  "a5b"
+ ],
+ [
+  189.88,
+  "Aufgabe sechs. Minus ein halb mal Sinus von x plus Pi, minus eins. Schritt eins: um Pi nach links. Schritt zwei: Amplitude ein halb.",
+  "AUFGABE 6. SCHRITT 1: *PI NACH LINKS*. SCHRITT 2: *AMPLITUDE ½*.",
+  "a6a"
+ ],
+ [
+  199.8,
+  "Schritt drei: an der x-Achse gespiegelt. Schritt vier: eins nach unten. Die Periode bleibt zwei Pi.",
+  "SCHRITT 3: *GESPIEGELT*. SCHRITT 4: *1 NACH UNTEN*. PERIODE BLEIBT 2 PI.",
+  "a6b"
+ ],
+ [
+  206.62,
+  "Das waren alle Aufgaben. Vergleiche jetzt mit deinen Lösungen. Du schaffst das!",
+  "DAS WAREN *ALLE AUFGABEN*. DU SCHAFFST DAS!",
+  "outro"
+ ]
+]
