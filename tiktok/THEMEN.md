@@ -26,7 +26,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Die letzten Stunden der Titanic (2 Stunden 40 Minuten, Minute für Minute) → `titanic/`
 - [x] Ein Tag als Ritter im Mittelalter (Rüstung 20–25 kg, Knappe) → `ritter/`
 - [x] Ein Tag als Wikinger → `wikinger/`
-- [ ] Ein Tag als Samurai im alten Japan
+- [x] Ein Tag als Samurai im alten Japan
 - [ ] Ein Tag als Steinzeitmensch
 - [ ] Die Mondlandung 1969 – die letzten Minuten bis zur Landung
 - [ ] Ein Tag als Arbeiter am Bau der Chinesischen Mauer
