@@ -29,7 +29,17 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Ein Tag als Samurai im alten Japan
 - [x] Ein Tag als Steinzeitmensch
 - [x] Die Mondlandung 1969 – die letzten Minuten bis zur Landung
-- [ ] Ein Tag als Arbeiter am Bau der Chinesischen Mauer
+- [x] Ein Tag als Arbeiter am Bau der Chinesischen Mauer
+- [ ] Ein Tag als Kind in einer Fabrik zur Zeit der Industrialisierung (um 1840)
+- [ ] Ein Tag als Mönch im Mittelalter (Schreibstube, Bücher abschreiben)
+- [ ] Apollo 13 – „Houston, wir haben ein Problem“ (1970)
+- [ ] Ein Tag als Postreiter beim Pony-Express (1860)
+- [ ] Die Entdeckung von Tutanchamuns Grab (Howard Carter, 1922)
+- [ ] Ein Tag als Leuchtturmwärter (um 1900)
+- [ ] Die Rettung der Thai-Fußballjungen aus der Höhle (2018)
+- [ ] Ein Tag als Arbeiter am Bau des Eiffelturms (1888)
+- [ ] Ein Tag in der Pestzeit (Florenz 1348)
+- [ ] Der Fall der Berliner Mauer – die Nacht des 9. November 1989
 
 ## Fertig im alten Format „Was wäre, wenn …?"
 - [x] … plötzlich alle Menschen verschwinden? → `menschen-verschwinden/`
