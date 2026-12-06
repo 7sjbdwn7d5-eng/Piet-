@@ -30,7 +30,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Ein Tag als Steinzeitmensch
 - [x] Die Mondlandung 1969 – die letzten Minuten bis zur Landung
 - [x] Ein Tag als Arbeiter am Bau der Chinesischen Mauer
-- [ ] Ein Tag als Kind in einer Fabrik zur Zeit der Industrialisierung (um 1840)
+- [x] Ein Tag als Kind in einer Fabrik zur Zeit der Industrialisierung (Manchester um 1830) → `fabrik/`
 - [ ] Ein Tag als Mönch im Mittelalter (Schreibstube, Bücher abschreiben)
 - [ ] Apollo 13 – „Houston, wir haben ein Problem“ (1970)
 - [ ] Ein Tag als Postreiter beim Pony-Express (1860)
