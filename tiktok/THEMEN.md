@@ -32,7 +32,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Ein Tag als Arbeiter am Bau der Chinesischen Mauer
 - [x] Ein Tag als Kind in einer Fabrik zur Zeit der Industrialisierung (Manchester um 1830) → `fabrik/`
 - [x] Ein Tag als Mönch im Mittelalter (Schreibstube, Bücher abschreiben) → `moench/`
-- [ ] Apollo 13 – „Houston, wir haben ein Problem“ (1970)
+- [x] Apollo 13 – „Houston, wir haben ein Problem“ (1970) → `apollo13/`
 - [ ] Ein Tag als Postreiter beim Pony-Express (1860)
 - [ ] Die Entdeckung von Tutanchamuns Grab (Howard Carter, 1922)
 - [ ] Ein Tag als Leuchtturmwärter (um 1900)
