@@ -2,7 +2,7 @@
 # In den Stichpunkten markiert *x* einen englischen Schlüsselbegriff (wird farbig).
 S = [
 ("Intro", "The Vanishing Half", ["Brit Bennett · 2020", "Zwei Zwillinge – zwei Leben", "*Schwarz* oder *weiß*?"],
- "The Vanishing Half von Brit Bennett, erschienen zweitausendzwanzig. In diesem Video bekommst du alles, was du für die Klausur wissen musst: die Handlung Teil für Teil, die wichtigsten Figuren, die Themen, die Symbole und typische Klausurfragen. Die englischen Fachbegriffe stehen immer auf dem Bildschirm."),
+ "Für Piet und Emmanuella, für die Klausur. The Vanishing Half von Brit Bennett, erschienen zweitausendzwanzig. In diesem Video bekommst du alles, was du für die Klausur wissen musst: die Handlung Teil für Teil, die wichtigsten Figuren, die Themen, die Symbole und typische Klausurfragen. Die englischen Fachbegriffe stehen immer auf dem Bildschirm."),
 ("Intro", "Worum geht es?", ["Zwillinge *Desiree* & *Stella Vignes*", "Eine lebt als Schwarze, eine *passes as white*", "Zeitraum: ca. 1940er bis 1980er"],
  "Kurz gesagt: Es geht um die eineiigen Zwillinge Desiree und Stella Vignes. Sie sind Schwarz, aber sehr hellhäutig. Mit sechzehn laufen sie gemeinsam von zu Hause weg. Später lebt Desiree als Schwarze Frau, Stella dagegen gibt sich als Weiße aus und verschweigt ihre Herkunft. Das nennt man passing. Der Roman erzählt, was diese Entscheidung über Jahrzehnte mit den Schwestern und ihren Töchtern macht."),
 ("Intro", "Aufbau des Romans", ["6 Teile, nicht chronologisch", "Wechselnde Perspektiven", "Desiree · Stella · Jude · Kennedy · Early · Reese"],
