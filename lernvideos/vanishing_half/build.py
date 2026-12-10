@@ -2,6 +2,7 @@
 import json, os, re, subprocess, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from slides import S
+from scenes import SC
 W = sys.argv[1]  # Arbeitsordner
 MODEL = sys.argv[2]
 OUT = sys.argv[3]
@@ -25,6 +26,9 @@ def fmt(b):
     b = html.escape(b)
     return re.sub(r'\*(.+?)\*', r'<em>\1</em>', b)
 
+def panel(i):
+    return SC[i].split('<rect x="0" y="880"')[0] + '</svg>'
+
 def page(i, nshow):
     chap, title, bullets, _ = S[i]
     lis = ''.join(f'<li class="{"on" if k < nshow else "off"}">{fmt(b)}</li>' for k, b in enumerate(bullets))
@@ -33,7 +37,7 @@ def page(i, nshow):
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>
 body{{margin:0;width:1920px;height:1080px;background:#14110f;color:#f3ece2;font-family:Inter,sans-serif;overflow:hidden;position:relative}}
 .l{{position:absolute;left:0;top:0;bottom:0;width:640px;background:linear-gradient(135deg,#2a1f18,#3b2a1e)}}
-.twin{{position:absolute;left:120px;top:300px;width:400px;height:480px}}
+.pic{{position:absolute;left:30px;right:30px;top:330px;height:326px;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px #0008}}.pic svg{{display:block}}
 .chap{{position:absolute;left:760px;top:150px;font-size:34px;letter-spacing:6px;text-transform:uppercase;color:#d9a441;font-weight:700}}
 h1{{position:absolute;left:760px;top:200px;right:120px;font-size:{"104" if big else "84"}px;line-height:1.05;margin:0;font-family:"Inter Display",Inter;font-weight:800}}
 ul{{position:absolute;left:760px;top:{"470" if big else "420"}px;right:120px;margin:0;padding:0;list-style:none}}
@@ -43,16 +47,19 @@ li.off{{opacity:0}}
 em{{font-style:normal;color:#7fc8c0;font-weight:700}}
 .bar{{position:absolute;left:0;bottom:0;height:10px;width:{prog}%;background:#d9a441}}
 .foot{{position:absolute;right:60px;bottom:34px;font-size:26px;color:#8b7f72}}
-</style></head><body><div class="l"><svg class="twin" viewBox="0 0 400 480">
-<circle cx="140" cy="170" r="110" fill="#f3ece2" opacity=".9"/><circle cx="260" cy="170" r="110" fill="#5b4334" opacity=".95"/>
-<rect x="40" y="300" width="200" height="180" rx="90" fill="#f3ece2" opacity=".9"/><rect x="160" y="300" width="200" height="180" rx="90" fill="#5b4334" opacity=".95"/>
-</svg></div><div class="chap">{html.escape(chap)}</div><h1>{html.escape(title)}</h1><ul>{lis}</ul>
+</style></head><body><div class="l"><div class="pic">{panel(i)}</div></div><div class="chap">{html.escape(chap)}</div><h1>{html.escape(title)}</h1><ul>{lis}</ul>
 <div class="foot">The Vanishing Half · Lernvideo · {i+1}/{len(S)}</div><div class="bar"></div></body></html>'''
+
+def full(i):
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>body{{{{margin:0;width:1920px;height:1080px;overflow:hidden}}}}</style></head><body>{SC[i]}</body></html>'
 
 segs = []  # (png, seconds)
 jobs = []
 for i, (_, _, bullets, _) in enumerate(S):
     n = len(bullets); d = durs[i]
+    sc = min(6.0, 0.3 * d)
+    png = f'{W}/f{i:02d}.png'; jobs.append((png, full(i))); segs.append((png, sc))
+    d -= sc
     step = (d - PAD) / n
     for k in range(1, n + 1):
         png = f'{W}/s{i:02d}_{k}.png'
