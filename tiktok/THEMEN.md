@@ -35,7 +35,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Apollo 13 – „Houston, wir haben ein Problem“ (1970) → `apollo13/`
 - [x] Ein Tag als Postreiter beim Pony-Express (1860) → `ponyexpress/`
 - [x] Die Entdeckung von Tutanchamuns Grab (Howard Carter, 1922) → `tutanchamun/`
-- [ ] Ein Tag als Leuchtturmwärter (um 1900)
+- [x] Ein Tag als Leuchtturmwärter (um 1900) → `leuchtturm/`
 - [ ] Die Rettung der Thai-Fußballjungen aus der Höhle (2018)
 - [ ] Ein Tag als Arbeiter am Bau des Eiffelturms (1888)
 - [ ] Ein Tag in der Pestzeit (Florenz 1348)
