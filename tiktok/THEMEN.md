@@ -38,7 +38,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Ein Tag als Leuchtturmwärter (um 1900) → `leuchtturm/`
 - [x] Die Rettung der Thai-Fußballjungen aus der Höhle (2018) → `hoehle/`
 - [x] Ein Tag als Arbeiter am Bau des Eiffelturms (1888) → `eiffelturm/`
-- [ ] Ein Tag in der Pestzeit (Florenz 1348)
+- [x] Ein Tag in der Pestzeit (Florenz 1348) → `pest/`
 - [ ] Der Fall der Berliner Mauer – die Nacht des 9. November 1989
 
 ## Fertig im alten Format „Was wäre, wenn …?"
