@@ -39,7 +39,17 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Die Rettung der Thai-Fußballjungen aus der Höhle (2018) → `hoehle/`
 - [x] Ein Tag als Arbeiter am Bau des Eiffelturms (1888) → `eiffelturm/`
 - [x] Ein Tag in der Pestzeit (Florenz 1348) → `pest/`
-- [ ] Der Fall der Berliner Mauer – die Nacht des 9. November 1989
+- [x] Der Fall der Berliner Mauer – die Nacht des 9. November 1989 → `mauerfall/`
+- [ ] Ein Tag als Bergmann unter Tage im Ruhrgebiet (um 1900)
+- [ ] Der Untergang der Hindenburg (Lakehurst 1937)
+- [ ] Ein Tag als Lehrling bei Gutenberg – die ersten gedruckten Bibeln (Mainz um 1454)
+- [ ] Die Rettung der Bergleute von Lengede („Das Wunder von Lengede“, 1963)
+- [ ] Ein Tag als Wikinger-Kind bei der Landung in Amerika (Vinland um 1000)
+- [ ] Die erste Mount-Everest-Besteigung (Hillary & Norgay, 1953)
+- [ ] Ein Tag in der Römerstadt Köln (um 100 n. Chr.)
+- [ ] Der Ausbruch des Krakatau (1883)
+- [ ] Ein Tag als Telefonistin in der Vermittlung (um 1910)
+- [ ] Die Erfindung des Penicillins – Alexander Flemings vergessene Schale (1928)
 
 ## Fertig im alten Format „Was wäre, wenn …?"
 - [x] … plötzlich alle Menschen verschwinden? → `menschen-verschwinden/`
