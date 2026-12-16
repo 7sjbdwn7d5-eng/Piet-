@@ -40,7 +40,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Ein Tag als Arbeiter am Bau des Eiffelturms (1888) → `eiffelturm/`
 - [x] Ein Tag in der Pestzeit (Florenz 1348) → `pest/`
 - [x] Der Fall der Berliner Mauer – die Nacht des 9. November 1989 → `mauerfall/`
-- [ ] Ein Tag als Bergmann unter Tage im Ruhrgebiet (um 1900)
+- [x] Ein Tag als Bergmann unter Tage im Ruhrgebiet (um 1900)
 - [ ] Der Untergang der Hindenburg (Lakehurst 1937)
 - [ ] Ein Tag als Lehrling bei Gutenberg – die ersten gedruckten Bibeln (Mainz um 1454)
 - [ ] Die Rettung der Bergleute von Lengede („Das Wunder von Lengede“, 1963)
