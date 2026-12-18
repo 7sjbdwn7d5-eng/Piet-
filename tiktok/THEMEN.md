@@ -42,7 +42,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Der Fall der Berliner Mauer – die Nacht des 9. November 1989 → `mauerfall/`
 - [x] Ein Tag als Bergmann unter Tage im Ruhrgebiet (um 1900)
 - [x] Der Untergang der Hindenburg (Lakehurst 1937)
-- [ ] Ein Tag als Lehrling bei Gutenberg – die ersten gedruckten Bibeln (Mainz um 1454)
+- [x] Ein Tag als Lehrling bei Gutenberg – die ersten gedruckten Bibeln (Mainz um 1454)
 - [ ] Die Rettung der Bergleute von Lengede („Das Wunder von Lengede“, 1963)
 - [ ] Ein Tag als Wikinger-Kind bei der Landung in Amerika (Vinland um 1000)
 - [ ] Die erste Mount-Everest-Besteigung (Hillary & Norgay, 1953)

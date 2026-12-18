@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Gutenberg 1454</title>
+<style>
+  @font-face { font-family: 'Anton'; src: url('../fonts/anton-latin-400-normal.woff2') format('woff2'); }
+  html,body{margin:0;background:#000} canvas{display:block}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// ============================================================
+//  Story-Format: "Ein Tag als Lehrling bei Gutenberg (Mainz um 1454)"
+//  Flache Vektor-Illustration, Figuren mit Mimik, Kamera-Moves,
+//  unscharfe Hintergründe, 2–3-Wort-Untertitel, REAL-Fakten-Schild.
+// ============================================================
+const W = 1080, H = 1920;
+let ctx = document.getElementById('c').getContext('2d');
+const MAIN = ctx;
+const OFF = {};
+const CAP = '"Anton", "Inter", sans-serif', UI = '"Inter", sans-serif';
+
+// ---- Zeitplan (Video-Sekunden) – auf den Sprecher gelegt ----
+const T = {
+  mainz: 0, konrad: 2.84, monk: 6.12, idee: 9.04, guss: 10.78, setzen: 13.96, farbe: 16.47, presse: 19.3, bibeln: 20.75, seite: 23.01, brille: 24.87, verliert: 27.76, end: 30.69, out: 36.0,
+};
+window.DURATION = T.out;
+const SHOTS = Object.keys(T).filter(k => k !== 'out');
+const REAL = [
+  [T.monk + 0.1, T.guss, 'Bücher wurden bis dahin von Hand kopiert'],
+  [T.guss + 0.1, T.farbe, 'Bewegliche Lettern aus Metall'],
+  [T.bibeln + 0.1, T.brille, 'Ca. 180 Exemplare, rund 1.280 Seiten'],
+  [T.brille + 0.1, T.verliert, 'Enea Silvio Piccolomini, Brief von 1455'],
+];
+// Untertitel: wird von captions.json ersetzt, falls vorhanden (window.CAPTIONS)
+let CAPTIONS = window.CAPTIONS || [];
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const inv = (a, b, x) => clamp((x - a) / (b - a));
+const ease = k => k * k * (3 - 2 * k);
+const easeOut = k => 1 - Math.pow(1 - k, 3);
+const backOut = k => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+function hex(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function mixc(a, b, k) { const A = hex(a), B2 = hex(b); return `rgb(${lerp(A[0], B2[0], k) | 0},${lerp(A[1], B2[1], k) | 0},${lerp(A[2], B2[2], k) | 0})`; }
+function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const R = rng(1979); const rr = (a, b) => lerp(a, b, R());
+function shotOf(t) { let s = SHOTS[0]; for (const k of SHOTS) if (t >= T[k]) s = k; return s; }
+function nextT(k) { const i = SHOTS.indexOf(k); return i < SHOTS.length - 1 ? T[SHOTS[i + 1]] : T.out; }
+// Schnelle Unschärfe: Ebene in kleiner Auflösung zeichnen und hochskaliert einblenden (statt teurem ctx.filter)
+function layer(factor, fn, filter = 'none') {
+  const key = factor; if (!OFF[key]) { const c = document.createElement('canvas'); c.width = Math.ceil(W / factor); c.height = Math.ceil(H / factor); OFF[key] = c; }
+  const oc = OFF[key], o = oc.getContext('2d'), main = ctx, m = main.getTransform();
+  o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, oc.width, oc.height);
+  o.setTransform(m.a / factor, m.b / factor, m.c / factor, m.d / factor, m.e / factor, m.f / factor);
+  ctx = o; try { fn(); } finally { ctx = main; }
+  main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.imageSmoothingEnabled = true; main.imageSmoothingQuality = 'high'; main.filter = filter; main.drawImage(oc, 0, 0, W, H); main.restore();
+}
+function blurred(px, fn) { layer(px >= 10 ? 7 : 5, fn); }
+function rect(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); }
+function rrect(x, y, w, h, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+function circ(x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+function ell(x, y, rx, ry, c, rot = 0) { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot, 0, 7); ctx.fill(); }
+function poly(pts, c) { ctx.fillStyle = c; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill(); }
+
+// ============================================================
+//  FIGUREN (flacher Stil, große Augen, Mimik)
+// ============================================================
+// mood: 'calm' | 'happy' | 'worried' | 'shock' | 'sad'
+function face(x, y, r, mood, look = [0, 0], o = {}) {
+  const eyeR = r * 0.2, ex = r * 0.36, ey = -r * 0.05;
+  for (const s of [-1, 1]) {
+    const open = mood === 'shock' ? 1.25 : 1;
+    ell(x + s * ex, y + ey, eyeR * open, eyeR * 1.15 * open, '#ffffff');
+    circ(x + s * ex + look[0] * eyeR * 0.45, y + ey + look[1] * eyeR * 0.45, eyeR * (mood === 'shock' ? 0.45 : 0.6), '#231a17');
+    circ(x + s * ex + look[0] * eyeR * 0.45 - eyeR * 0.18, y + ey + look[1] * eyeR * 0.45 - eyeR * 0.2, eyeR * 0.16, '#fff');
+    // Augenbrauen: innen höher = besorgt/traurig, innen tiefer = wütend
+    ctx.strokeStyle = o.brow || '#3a2418'; ctx.lineWidth = r * 0.07; ctx.lineCap = 'round'; ctx.beginPath();
+    const by = y + ey - eyeR * 1.55 - (mood === 'shock' ? eyeR * 0.5 : 0) - (mood === 'happy' ? eyeR * 0.15 : 0);
+    const innerUp = mood === 'worried' || mood === 'sad' ? eyeR * 0.55 : mood === 'angry' ? -eyeR * 0.5 : 0;
+    ctx.moveTo(x + s * (ex - eyeR * 0.9), by - innerUp); ctx.lineTo(x + s * (ex + eyeR), by + innerUp * 0.3);
+    ctx.stroke();
+  }
+  // Mund
+  ctx.strokeStyle = '#3a1f17'; ctx.lineWidth = r * 0.07; ctx.beginPath();
+  const my = y + r * 0.45;
+  if (mood === 'happy') ctx.arc(x, my - r * 0.12, r * 0.22, 0.2, Math.PI - 0.2);
+  else if (mood === 'shock') { ctx.stroke(); ell(x, my, r * 0.12, r * 0.16, '#3a1f17'); return; }
+  else if (mood === 'worried' || mood === 'sad') ctx.arc(x, my + r * 0.14, r * 0.18, Math.PI + 0.4, -0.4);
+  else { ctx.moveTo(x - r * 0.14, my); ctx.lineTo(x + r * 0.14, my); }
+  ctx.stroke();
+}
+function sweat(x, y, s, t) { const k = (t * 1.2) % 1; ctx.save(); ctx.globalAlpha = 1 - k * 0.6; ctx.fillStyle = '#9fd8ff'; ctx.beginPath(); ctx.moveTo(x, y + k * 20 * s - 18 * s); ctx.quadraticCurveTo(x + 12 * s, y + k * 20 * s + 6 * s, x, y + k * 20 * s + 10 * s); ctx.quadraticCurveTo(x - 12 * s, y + k * 20 * s + 6 * s, x, y + k * 20 * s - 18 * s); ctx.fill(); ctx.restore(); }
+// Person (Ganzkörper). opts: skin, tunic, hair, mood, look, arms:[l,r] Winkel, walk, carry
+function person(x, y, s, o = {}) {
+  const skin = o.skin || '#e0a57a', tunic = o.tunic || '#c9583a', hair = o.hair || '#3a2418';
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const w = o.walk || 0, lg = Math.sin(w) * 18;
+  // Beine
+  ctx.strokeStyle = skin; ctx.lineWidth = 22; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-16, -110); ctx.lineTo(-20 - lg, -8); ctx.moveTo(16, -110); ctx.lineTo(20 + lg, -8); ctx.stroke();
+  ell(-22 - lg, -4, 24, 11, o.modern || o.coat ? '#2a2420' : '#6a4126'); ell(22 + lg, -4, 24, 11, o.modern || o.coat ? '#2a2420' : '#6a4126');
+  if (o.coat) { poly([[-50, -275], [50, -275], [70, -60], [-70, -60]], o.coat); rect(-4, -270, 8, 200, 'rgba(0,0,0,0.25)'); }
+  else if (o.modern) { ctx.strokeStyle = o.pants || '#3a4a6a'; ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(-16, -150); ctx.lineTo(-20 - lg, -12); ctx.moveTo(16, -150); ctx.lineTo(20 + lg, -12); ctx.stroke(); rrect(-48, -275, 96, 140, 22, tunic); poly([[-18, -275], [0, -250], [18, -275]], 'rgba(255,255,255,0.7)'); }
+  else { poly([[-46, -270], [46, -270], [62, -105], [-62, -105]], tunic); rect(-50, -200, 100, 12, 'rgba(0,0,0,0.15)'); }
+  // Arme
+  const [al, ar] = o.arms || [0.15, -0.15];
+  ctx.strokeStyle = skin; ctx.lineWidth = 20;
+  for (const [sx, v] of [[-1, al], [1, ar]]) { const a = Math.abs(v); ctx.beginPath(); ctx.moveTo(sx * 40, -255); ctx.lineTo(sx * 40 + sx * Math.sin(a) * 105, -255 + Math.cos(a) * 105); ctx.stroke(); }
+  // Kopf
+  circ(0, -330, 62, skin);
+  ctx.fillStyle = hair; ctx.beginPath(); ctx.arc(0, -342, 64, Math.PI * 1.02, Math.PI * 1.98); ctx.quadraticCurveTo(40, -360, 0, -362); ctx.fill();
+  if (o.beard) { ctx.fillStyle = hair; ctx.beginPath(); ctx.arc(0, -318, 58, 0.15, Math.PI - 0.15); ctx.fill(); circ(0, -318, 40, skin); }
+  face(0, -326, 62, o.mood || 'calm', o.look || [0, 0], { brow: hair });
+  if (o.sweat) sweat(56, -380, 1.2, o.t || 0);
+  if (o.hat) { rrect(-70, -392, 140, 22, 10, o.hat); rrect(-48, -440, 96, 56, 14, o.hat); }
+  if (o.pillow) { rrect(-80, -440, 160, 56, 26, '#e9d8b8'); rect(-80, -414, 160, 6, '#c9b590'); }
+  ctx.restore();
+}
+function sky(top, bot, y1 = 1300) { const g = ctx.createLinearGradient(0, 0, 0, y1); g.addColorStop(0, top); g.addColorStop(1, bot); ctx.fillStyle = g; ctx.fillRect(-400, -400, W + 800, Math.max(y1, H) + 900); }
+const stars = Array.from({ length: 200 }, () => ({ x: rr(-100, W + 100), y: rr(-200, 1200), r: rr(0.8, 2.6), b: rr(0.3, 1) }));
+function starfield(t, a = 1) { for (const s of stars) { ctx.fillStyle = `rgba(255,255,255,${a * s.b * (0.7 + 0.3 * Math.sin(t * 2 + s.x))})`; ctx.fillRect(s.x, s.y, s.r, s.r); } }
+function pine(x, y, s, c = '#1a2a24') { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rect(-8, -40, 16, 40, '#2a1e16'); for (let i = 0; i < 4; i++) poly([[-90 + i * 15, -40 - i * 70], [0, -160 - i * 70], [90 - i * 15, -40 - i * 70]], c); ctx.restore(); }
+function forestRow(base, n, s, c, seed = 1) { const r2 = rng(seed); for (let i = 0; i < n; i++) pine(-60 + i * (1200 / n) + r2() * 40, base + r2() * 30, s * (0.8 + r2() * 0.4), c); }
+const SH = {};
+function camera(scale, x = 0, y = 0) { ctx.translate(W / 2 + x, H / 2 + y); ctx.scale(scale, scale); ctx.translate(-W / 2, -H / 2); }
+
+
+
+
+
+
+// ============================================================
+//  GUTENBERG – Kulissen & Figuren (Mainz um 1454)
+// ============================================================
+function chipK(txt, x, y, k, bg = '#ffb020', fg = '#111', size = 70) { if (k <= 0) return; const s = backOut(clamp(k)); ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.font = `${size}px ${CAP}`; const w = ctx.measureText(txt).width + 60; rrect(-w / 2, -size * 0.75, w, size * 1.5, size * 0.75, bg); ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 3); ctx.restore(); }
+const KS = '#f0c8a0';
+function fachwerk(x, y, w, h, c = '#f0e2c0', roof = '#8a3a2a') { rect(x, y - h, w, h, c); ctx.strokeStyle = '#5a3a22'; ctx.lineWidth = 10; ctx.strokeRect(x, y - h, w, h); ctx.beginPath(); for (let i = 1; i < 3; i++) { ctx.moveTo(x, y - h * i / 3); ctx.lineTo(x + w, y - h * i / 3); } ctx.moveTo(x, y); ctx.lineTo(x + w / 2, y - h / 3); ctx.lineTo(x + w, y); ctx.moveTo(x + w / 2, y - h); ctx.lineTo(x + w / 2, y - h / 3); ctx.stroke(); poly([[x - 20, y - h], [x + w / 2, y - h - w * 0.7], [x + w + 20, y - h]], roof); for (let i = 0; i < 2; i++) rect(x + w * 0.15 + i * w * 0.45, y - h * 0.9, w * 0.25, h * 0.2, '#f2c46a'); }
+function dom(x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rect(-60, -700, 120, 700, '#b85a44'); poly([[-70, -700], [0, -880], [70, -700]], '#4a6a5a'); rect(-200, -420, 400, 420, '#a8503c'); rect(160, -560, 90, 560, '#b85a44'); poly([[150, -560], [205, -680], [260, -560]], '#4a6a5a'); for (let i = 0; i < 4; i++) rrect(-160 + i * 90, -330, 40, 90, 20, '#3a2a2a'); ctx.restore(); }
+function mainz(t) { sky('#7ab0d8', '#f4e0b8', 1300); dom(560, 1250, 1.0); for (let i = 0; i < 6; i++) fachwerk(-60 + i * 200, 1350, 170, 260 + (i % 3) * 60, ['#f0e2c0', '#e8d0a0', '#f4e8d0'][i % 3], ['#8a3a2a', '#6a3a2a'][i % 2]); rect(-300, 1350, W + 600, H, '#8a7a62'); for (let i = 0; i < 20; i++) ell((i * 97) % W, 1420 + (i % 5) * 90, 40, 14, 'rgba(0,0,0,0.12)'); }
+function room(c = '#6a4a32') { rect(-300, -300, W + 600, H + 600, c); for (let i = 0; i < 12; i++) rect(-300 + i * 140, -300, 6, H + 600, 'rgba(0,0,0,0.12)'); rect(-300, 1500, W + 600, H, '#4a3222'); rect(-300, 200, W + 600, 50, '#4a3222'); }
+function bustKo(x, y, r, o = {}) { rrect(x - r * 1.2, y + r * 0.8, r * 2.4, r * 3.4, r * 0.5, '#7a5a3a'); rrect(x - r * 0.9, y + r * 1.1, r * 1.8, r * 2.6, r * 0.3, '#d8c8a0');
+  circ(x, y, r, KS); circ(x - r, y + r * 0.05, r * 0.2, KS); circ(x + r, y + r * 0.05, r * 0.2, KS); face(x, y + r * 0.1, r, o.mood || 'calm', o.look || [0, 0], { brow: '#8a5a2a' });
+  ctx.fillStyle = '#b07a3a'; ctx.beginPath(); ctx.ellipse(x, y - r * 0.45, r * 1.05, r * 0.65, 0, Math.PI, 0); ctx.fill(); rect(x - r * 1.05, y - r * 0.5, r * 2.1, r * 0.25, '#b07a3a'); if (o.ink) { ctx.save(); ctx.globalAlpha = 0.5; ell(x + r * 0.5, y + r * 0.5, r * 0.15, r * 0.08, '#111'); ctx.restore(); } if (o.sweat) sweat(x + r * 0.9, y - r * 0.2, r / 40, o.t || 0); }
+function bustG(x, y, r, o = {}) { rrect(x - r * 1.3, y + r * 0.8, r * 2.6, r * 3.4, r * 0.5, '#6a2a2a'); rect(x - r * 1.3, y + r * 0.8, r * 2.6, r * 0.4, '#c8b090');
+  circ(x, y, r, '#ecc0a0'); ctx.fillStyle = '#9a8a7a'; ctx.beginPath(); ctx.moveTo(x - r * 0.95, y); ctx.quadraticCurveTo(x - r, y + r * 1.9, x, y + r * 2.2); ctx.quadraticCurveTo(x + r, y + r * 1.9, x + r * 0.95, y); ctx.quadraticCurveTo(x + r * 0.5, y + r * 0.9, x, y + r * 0.7); ctx.quadraticCurveTo(x - r * 0.5, y + r * 0.9, x - r * 0.95, y); ctx.fill();
+  face(x, y + r * 0.05, r, o.mood || 'calm', o.look || [0, 0], { brow: '#6a5a4a' }); rrect(x - r * 1.1, y - r * 1.05, r * 2.2, r * 0.6, r * 0.25, '#5a3a2a'); rrect(x - r * 1.15, y - r * 0.55, r * 2.3, r * 0.25, r * 0.12, '#8a6a4a');
+  if (o.sweat) sweat(x + r * 0.95, y - r * 0.25, r / 40, o.t || 0); }
+function monkDesk(t) { room('#5a4a3a'); ctx.save(); ctx.translate(540, 1500); poly([[-420, -220], [420, -320], [420, -280], [-420, -180]], '#8a5a32'); rect(-380, -200, 30, 400, '#6a4a2a'); rect(350, -300, 30, 500, '#6a4a2a'); ctx.save(); ctx.rotate(-0.12); rect(-200, -330, 380, 130, '#f4ecd8'); for (let i = 0; i < 6; i++) rect(-180, -315 + i * 18, 340 * Math.min(1, (t * 0.2 + i * 0.3) % 1.5), 5, '#3a2a2a'); ctx.restore(); ctx.restore();
+  person(380, 1420, 1.25, { coat: '#5a4a3a', skin: '#e8c0a0', hair: '#7a6a5a', mood: 'worried', look: [1, 0.6], arms: [0.2, -1.2] }); ctx.save(); ctx.translate(560, 1180 + Math.sin(t * 10) * 6); ctx.rotate(0.5); rect(-4, -120, 8, 130, '#f4f4f4'); poly([[0, -130], [30, -60], [0, -20]], '#f4f4f4'); ctx.restore();
+  rect(820, 1120, 30, 90, '#f4ecd8'); ell(835, 1100 + Math.sin(t * 9) * 3, 12, 24, '#ffd060'); glowY(835, 1100, 380); }
+function glowY(x, y, r, a = 0.35) { const g = ctx.createRadialGradient(x, y, 10, x, y, r); g.addColorStop(0, `rgba(255,210,120,${a})`); g.addColorStop(1, 'rgba(255,210,120,0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); }
+function letter(x, y, s, ch, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rect(-40, -10, 80, 160, o.c || '#9a9aa4'); rect(-40, -10, 80, 12, '#c8c8d0'); ctx.fillStyle = o.ink ? '#111' : '#2a2a30'; ctx.font = `90px serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.save(); if (o.mirror !== false) ctx.scale(-1, 1); ctx.fillText(ch, 0, -50); ctx.restore(); ctx.restore(); }
+function press(x, y, s, down = 0) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rect(-320, -1100, 70, 1100, '#7a4a26'); rect(250, -1100, 70, 1100, '#7a4a26'); rect(-360, -1150, 720, 90, '#6a3a1e'); rect(-360, -620, 720, 70, '#6a3a1e'); rect(-24, -1060, 48, 300 + down * 80, '#9a9aa0'); for (let i = 0; i < 8; i++) rect(-24, -1040 + i * 36, 48, 8, '#6a6a72'); rect(-220, -760 + down * 80, 440, 60, '#8a5a32'); rect(-300, -300, 600, 70, '#8a5a32'); rect(-260, -340, 520, 40, '#2a2a2a'); ctx.save(); ctx.translate(0, -900); ctx.rotate(-0.6 + down * 1.0); rect(0, -12, 380, 24, '#5a3a1e'); ctx.restore(); ctx.restore(); }
+function bible(x, y, s, open = false) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); if (!open) { rrect(-160, -40, 320, 80, 10, '#6a2a1e'); rect(-150, -30, 300, 60, '#f0e6cc'); rect(-160, -40, 320, 20, '#7a3424'); } ctx.restore(); }
+function page(x, y, s, t) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rect(-420, -560, 840, 1120, '#f4ecd6'); rect(-2, -560, 4, 1120, 'rgba(0,0,0,0.15)'); for (const cx of [-380, 30]) { for (let i = 0; i < 21; i++) rect(cx, -480 + i * 46, 350 - (i % 5 === 4 ? 120 : 0), 18, '#2a2420'); } rrect(-380, -480, 120, 130, 10, '#c0392b'); ctx.fillStyle = '#f4ecd6'; ctx.font = `110px serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('I', -320, -412); ctx.restore(); }
+
+// ---------- Einstellungen ----------
+SH.mainz = (t, lt, len) => { ctx.save(); camera(1.12 - 0.07 * ease(lt / len)); mainz(t); ctx.restore();
+  const k = backOut(clamp(lt / 0.35)); if (k > 0) { ctx.save(); ctx.translate(540, 450); ctx.scale(k, k); capText([['MAINZ', '#fff'], ['UM 1454', '#ff3b30']], 0, 0, 160, true); ctx.restore(); } };
+SH.konrad = (t, lt, len) => { ctx.save(); camera(1.06 + 0.05 * ease(lt / len)); blurred(10, () => { room(); press(540, 1500, 1.0); }); bustKo(540, 1000, 230, { mood: 'happy', look: [0.3, -0.1] }); ctx.restore(); chipK('KONRAD, LEHRLING', 540, 1750, (lt - 0.15) / 0.3, '#ffb020', '#111', 70); };
+SH.monk = (t, lt, len) => { ctx.save(); camera(1.05 + 0.05 * ease(lt / len)); monkDesk(t); ctx.restore(); chipK('VON HAND', 540, 470, (lt - 0.15) / 0.3, '#fff', '#111', 80); };
+SH.idee = (t, lt, len) => { ctx.save(); camera(1.06 + 0.05 * ease(lt / len)); blurred(10, () => { room(); press(540, 1500, 1.0); }); bustG(540, 1000, 220, { mood: 'happy', look: [-0.2, -0.6] }); const k = backOut(clamp((lt - 0.3) / 0.3)); if (k > 0) { ctx.save(); ctx.translate(820, 720); ctx.scale(k, k); circ(0, 0, 80, '#ffb020'); ctx.fillStyle = '#111'; ctx.font = `120px ${CAP}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', 0, 6); ctx.restore(); } ctx.restore(); chipK('JOHANNES GUTENBERG', 540, 1750, (lt - 0.15) / 0.3, '#fff', '#111', 64); };
+SH.guss = (t, lt, len) => { ctx.save(); camera(1.08 + 0.05 * ease(lt / len)); room('#3a2a22'); glowY(540, 1100, 700, 0.3); rrect(340, 1150, 400, 240, 30, '#4a4a52'); rect(380, 1150, 320, 40, '#2a2a30'); ctx.save(); ctx.translate(420, 760); ctx.rotate(0.5); rrect(-90, -60, 200, 120, 30, '#5a5a62'); ell(80, 0, 40, 50, '#ff8a2a'); rect(-260, -12, 180, 24, '#6a4a2a'); ctx.restore();
+  const k = (lt * 1.5) % 1; ctx.strokeStyle = '#ffb040'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(520, 820); ctx.quadraticCurveTo(540, 950, 540, 1150); ctx.stroke(); ell(540, 1160, 50, 14, '#ffd060');
+  const L = 'GUTENBERG'; for (let i = 0; i < L.length; i++) { const kk = clamp(lt * 1.2 - i * 0.12); if (kk > 0) letter(140 + i * 100, 1560 - (1 - easeOut(kk)) * 200, 0.8, L[i], { mirror: false, ink: true }); } ctx.restore(); chipK('BUCHSTABEN AUS METALL', 540, 650, (lt - 0.15) / 0.3, '#fff', '#111', 62); };
+SH.setzen = (t, lt, len) => { ctx.save(); camera(1.1); room('#5a4030'); rect(80, 1250, 920, 300, '#8a5a32'); for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) { rect(110 + c * 112, 1270 + r * 92, 100, 80, '#6a4026'); for (let j = 0; j < 3; j++) rect(130 + c * 112 + j * 22, 1300 + r * 92, 14, 30, '#9a9aa4'); } rrect(140, 800, 800, 260, 20, '#9a9aa0'); rect(160, 820, 760, 220, '#6a6a72');
+  const L = 'IN PRINCIPIO'; const n = Math.floor(clamp(lt / 2.2) * L.length); for (let i = 0; i < n; i++) letter(185 + i * 66, 880, 0.75, L[i]); ctx.restore(); chipK('ZEILE FÜR ZEILE', 540, 470, (lt - 0.15) / 0.3, '#fff', '#111', 72); };
+SH.farbe = (t, lt, len) => { ctx.save(); camera(1.1); room('#4a3428'); rect(140, 1100, 800, 500, '#2a2a2e'); for (let r = 0; r < 8; r++) rect(180, 1140 + r * 56, 720 - (r % 3) * 60, 34, mixc('#6a6a74', '#111111', clamp(lt / 1.5))); for (const s of [-1, 1]) { const y = 1000 + Math.abs(Math.sin(t * 6 + (s > 0 ? 1.5 : 0))) * -120 + 120; ctx.save(); ctx.translate(540 + s * 180, y); rect(-14, -300, 28, 260, '#7a4a26'); ell(0, -30, 110, 60, '#3a2418'); ell(0, 10, 100, 30, '#111'); ctx.restore(); } ctx.restore(); chipK('SCHWARZE FARBE', 540, 470, (lt - 0.15) / 0.3, '#fff', '#111', 72); };
+SH.presse = (t, lt, len) => { ctx.save(); camera(1.04 + 0.04 * ease(lt / len)); room(); const d = ease(clamp((lt - 0.3) / 0.7)); press(560, 1650, 1.15, d); person(190, 1820, 1.75, { coat: '#7a5a3a', skin: KS, hair: '#b07a3a', mood: 'angry', look: [1, -0.3], arms: [0.2, -1.4 - d * 0.4], sweat: true, t }); ctx.restore(); chipK('DIE PRESSE', 540, 470, (lt - 0.15) / 0.3, '#ffb020', '#111', 80); };
+SH.bibeln = (t, lt, len) => { ctx.save(); camera(1.06 + 0.04 * ease(lt / len)); room(); const n = Math.floor(clamp(lt / 1.8) * 14); for (let i = 0; i < n; i++) bible(300 + (i % 2) * 480, 1600 - Math.floor(i / 2) * 82, 1.2); ctx.restore(); chipK('CA. 180 BIBELN', 540, 470, (lt - 0.15) / 0.3, '#ff3b30', '#fff', 80); };
+SH.seite = (t, lt, len) => { ctx.save(); camera(1.0 + 0.1 * ease(lt / len)); rect(-300, -300, W + 600, H + 600, '#4a3428'); page(540, 1050, 1.05, t); ctx.restore(); chipK('ÜBER 1.000 SEITEN', 540, 470, (lt - 0.15) / 0.3, '#fff', '#111', 72); };
+SH.brille = (t, lt, len) => { ctx.save(); camera(1.06 + 0.05 * ease(lt / len)); blurred(10, () => { room(); page(540, 1100, 1.0, t); }); const x = 540, y = 1000, r = 220; rrect(x - r * 1.3, y + r * 0.8, r * 2.6, r * 3.4, r * 0.5, '#2a3a6a'); circ(x, y, r, '#e8c0a0'); face(x, y + r * 0.1, r, 'happy', [0, 0.3], { brow: '#5a4a3a' }); ell(x, y - r * 0.75, r * 1.0, r * 0.45, '#c0392b');
+  const k = ease(clamp((lt - 0.4) / 0.6)); ctx.save(); ctx.translate(x + 160 + k * 80, y + 420 - k * 60); ctx.rotate(-0.3); ctx.strokeStyle = '#3a2a1a'; ctx.lineWidth = 14; for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(s * 70, 0, 55, 0, 7); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(-15, 0); ctx.lineTo(15, 0); ctx.stroke(); ctx.restore(); ctx.restore(); chipK('„OHNE BRILLE!“', 540, 1750, (lt - 0.15) / 0.3, '#ffb020', '#111', 72); };
+SH.verliert = (t, lt, len) => { ctx.save(); camera(1.08 + 0.06 * ease(lt / len)); blurred(10, () => { room('#3a2a22'); press(540, 1500, 1.0); }); bustG(540, 1000, 230, { mood: 'shock', look: [0, 0.3], sweat: 1, t }); ctx.restore(); };
+SH.end = (t, lt, len) => {
+  ctx.save(); camera(1.03 + 0.04 * ease(lt / len)); room('#2a1e18'); press(540, 1700, 1.1); ctx.restore(); ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(0, 0, W, H);
+  const k1 = backOut(clamp((lt - 0.1) / 0.4));
+  if (k1 > 0) { ctx.save(); ctx.translate(540, 520); ctx.scale(k1, k1); capText([['WERKSTATT WEG.', '#fff'], ['WARUM?', '#ff3b30']], 0, 0, 140, true); ctx.restore(); }
+  const k2 = clamp((lt - 1.2) / 0.4);
+  if (k2 > 0) { ctx.save(); ctx.globalAlpha = k2; rrect(130, 840, 820, 110, 55, '#fff'); ctx.fillStyle = '#111'; ctx.font = `900 50px ${UI}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Schreibt es in die Kommentare', 540, 896); ctx.restore(); }
+};
+
+// ============================================================
+//  TEXT: Untertitel (2–3 Wörter) + REAL-Schild
+// ============================================================
+function capText(lines, x, y, size, stacked = false) {
+  ctx.font = `${size}px ${CAP}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  lines.forEach(([txt, col], i) => {
+    const yy = y + (stacked ? (i - (lines.length - 1) / 2) * size * 1.1 : 0);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6; ctx.lineJoin = 'round'; ctx.lineWidth = size * 0.12; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.strokeText(txt, x, yy); ctx.restore();
+    ctx.fillStyle = col; ctx.fillText(txt, x, yy);
+  });
+}
+function drawCaption(t) {
+  for (const c of CAPTIONS) {
+    const [t0, t1, words, pos] = c; if (t < t0 || t >= t1) continue;
+    const k = backOut(clamp((t - t0) / 0.12));
+    const shot = shotOf(t); const TOP = ['guss','konrad','idee','brille','verliert'];
+    const y = (pos === 'top' || TOP.includes(shot)) ? 470 : 1420, size = 108;
+    ctx.save(); ctx.translate(540, y); ctx.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k);
+    ctx.font = `${size}px ${CAP}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    const parts = words.map(w => ({ txt: w.replace(/\*/g, ''), hi: w.includes('*') }));
+    const sp = ctx.measureText(' ').width; const widths = parts.map(p => ctx.measureText(p.txt).width);
+    let total = widths.reduce((a, b) => a + b, 0) + sp * (parts.length - 1); const sc = Math.min(1, 980 / total);
+    ctx.scale(sc, sc); let x = -total / 2;
+    parts.forEach((p, i) => {
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 6; ctx.lineJoin = 'round'; ctx.lineWidth = 13; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.strokeText(p.txt, x, 0); ctx.restore();
+      ctx.fillStyle = p.hi ? '#ff3b30' : '#ffffff'; ctx.fillText(p.txt, x, 0); x += widths[i] + sp;
+    });
+    ctx.restore();
+  }
+}
+function drawReal(t) {
+  for (const [a, b, txt] of REAL) {
+    if (t < a || t > b) continue;
+    const k = easeOut(clamp((t - a) / 0.3)) * (1 - clamp((t - (b - 0.2)) / 0.2));
+    ctx.save(); ctx.globalAlpha = k; ctx.translate(-30 * (1 - k), 0);
+    ctx.font = `800 34px ${UI}`; const tw = ctx.measureText(txt).width;
+    const w = tw + 150, x = 40, y = 190;
+    rrect(x, y, w, 64, 32, 'rgba(250,248,240,0.95)'); ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(x, y, w, 64, 32); ctx.stroke();
+    rrect(x + 10, y + 10, 96, 44, 22, '#1f8f4e'); ctx.fillStyle = '#fff'; ctx.font = `900 26px ${UI}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('REAL', x + 58, y + 33);
+    ctx.fillStyle = '#1a1a1a'; ctx.font = `800 34px ${UI}`; ctx.textAlign = 'left'; ctx.fillText(txt, x + 124, y + 34);
+    ctx.restore();
+  }
+}
+
+// ---------- main ----------
+function renderFrame(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const s = shotOf(t), lt = t - T[s], len = nextT(s) - T[s];
+  SH[s](t, lt, len);
+  // weicher Schnitt: kurzes Abdunkeln am Shot-Anfang
+  if (lt < 0.12 && s !== 'dawn' && s !== 'bang') { ctx.fillStyle = `rgba(0,0,0,${0.6 * (1 - lt / 0.12)})`; ctx.fillRect(0, 0, W, H); }
+  if (t < 0.35) { ctx.fillStyle = `rgba(0,0,0,${1 - t / 0.35})`; ctx.fillRect(0, 0, W, H); }
+  // Vignette + feines Korn
+  const vg = ctx.createRadialGradient(W / 2, H / 2, 520, W / 2, H / 2, 1250); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.45)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  drawReal(t);
+  if (s !== 'end') drawCaption(t);
+}
+window.renderFrame = renderFrame;
+window.setCaptions = c => { CAPTIONS = c; };
+if (!location.hash.includes('render')) { const st = performance.now(); (function loop() { renderFrame(((performance.now() - st) / 1000) % window.DURATION); requestAnimationFrame(loop); })(); }
+Promise.all([document.fonts.load(`100px Anton`), document.fonts.load(`900 100px Inter`)]).then(() => { window.READY = true; });
+</script>
+<script src="captions.js"></script>
+</body>
+</html>
