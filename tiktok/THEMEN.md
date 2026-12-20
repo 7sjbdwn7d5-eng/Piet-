@@ -44,7 +44,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Der Untergang der Hindenburg (Lakehurst 1937)
 - [x] Ein Tag als Lehrling bei Gutenberg – die ersten gedruckten Bibeln (Mainz um 1454)
 - [x] Die Rettung der Bergleute von Lengede („Das Wunder von Lengede“, 1963)
-- [ ] Ein Tag als Wikinger-Kind bei der Landung in Amerika (Vinland um 1000)
+- [x] Ein Tag als Wikinger-Kind bei der Landung in Amerika (Vinland um 1000)
 - [ ] Die erste Mount-Everest-Besteigung (Hillary & Norgay, 1953)
 - [ ] Ein Tag in der Römerstadt Köln (um 100 n. Chr.)
 - [ ] Der Ausbruch des Krakatau (1883)
