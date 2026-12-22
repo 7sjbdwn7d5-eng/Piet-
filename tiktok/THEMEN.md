@@ -46,7 +46,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Die Rettung der Bergleute von Lengede („Das Wunder von Lengede“, 1963)
 - [x] Ein Tag als Wikinger-Kind bei der Landung in Amerika (Vinland um 1000)
 - [x] Die erste Mount-Everest-Besteigung (Hillary & Norgay, 1953)
-- [ ] Ein Tag in der Römerstadt Köln (um 100 n. Chr.)
+- [x] Ein Tag in der Römerstadt Köln (um 100 n. Chr.)
 - [ ] Der Ausbruch des Krakatau (1883)
 - [ ] Ein Tag als Telefonistin in der Vermittlung (um 1910)
 - [ ] Die Erfindung des Penicillins – Alexander Flemings vergessene Schale (1928)
