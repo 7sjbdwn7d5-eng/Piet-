@@ -48,7 +48,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Die erste Mount-Everest-Besteigung (Hillary & Norgay, 1953)
 - [x] Ein Tag in der Römerstadt Köln (um 100 n. Chr.)
 - [x] Der Ausbruch des Krakatau (1883)
-- [ ] Ein Tag als Telefonistin in der Vermittlung (um 1910)
+- [x] Ein Tag als Telefonistin in der Vermittlung (um 1910)
 - [ ] Die Erfindung des Penicillins – Alexander Flemings vergessene Schale (1928)
 
 ## Fertig im alten Format „Was wäre, wenn …?"
