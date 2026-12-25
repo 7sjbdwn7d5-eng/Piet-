@@ -50,11 +50,6 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Der Ausbruch des Krakatau (1883)
 - [x] Ein Tag als Telefonistin in der Vermittlung (um 1910)
 - [x] Die Erfindung des Penicillins – Alexander Flemings vergessene Schale (1928)
-
-## Fertig im alten Format „Was wäre, wenn …?"
-- [x] … plötzlich alle Menschen verschwinden? → `menschen-verschwinden/`
-- [x] … sich die Erde doppelt so schnell drehen würde? → `erde-dreht-schneller/`
-- [x] … die Sonne plötzlich verschwindet? → `sonne-verschwindet/`
 - [ ] Der Untergang der Wilhelm Gustloff (Januar 1945)
 - [ ] Ein Tag als Lokführer der ersten deutschen Eisenbahn (Nürnberg–Fürth, 1835)
 - [ ] Der Große Brand von London (1666)
@@ -65,3 +60,8 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [ ] Ein Tag als Pony-Express-Reiter (1860)
 - [ ] Das Erdbeben von Lissabon (1755)
 - [ ] Die Entdeckung des Grabs von Tutanchamun (1922)
+
+## Fertig im alten Format „Was wäre, wenn …?"
+- [x] … plötzlich alle Menschen verschwinden? → `menschen-verschwinden/`
+- [x] … sich die Erde doppelt so schnell drehen würde? → `erde-dreht-schneller/`
+- [x] … die Sonne plötzlich verschwindet? → `sonne-verschwindet/`
