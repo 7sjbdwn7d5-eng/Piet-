@@ -55,3 +55,13 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] … plötzlich alle Menschen verschwinden? → `menschen-verschwinden/`
 - [x] … sich die Erde doppelt so schnell drehen würde? → `erde-dreht-schneller/`
 - [x] … die Sonne plötzlich verschwindet? → `sonne-verschwindet/`
+- [ ] Der Untergang der Wilhelm Gustloff (Januar 1945)
+- [ ] Ein Tag als Lokführer der ersten deutschen Eisenbahn (Nürnberg–Fürth, 1835)
+- [ ] Der Große Brand von London (1666)
+- [ ] Die erste Mondlandung aus Sicht der Bodenstation (Juli 1969)
+- [ ] Ein Tag beim Bau der Pyramiden von Gizeh (um 2560 v. Chr.)
+- [ ] Die Sturmflut in Hamburg (Februar 1962)
+- [ ] Der Fall der Berliner Mauer (9. November 1989)
+- [ ] Ein Tag als Pony-Express-Reiter (1860)
+- [ ] Das Erdbeben von Lissabon (1755)
+- [ ] Die Entdeckung des Grabs von Tutanchamun (1922)
