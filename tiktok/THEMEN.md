@@ -52,7 +52,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Die Erfindung des Penicillins – Alexander Flemings vergessene Schale (1928)
 - [x] Der Untergang der Wilhelm Gustloff (Januar 1945)
 - [x] Ein Tag als Lokführer der ersten deutschen Eisenbahn (Nürnberg–Fürth, 1835)
-- [ ] Der Große Brand von London (1666)
+- [x] Der Große Brand von London (1666)
 - [ ] Die erste Mondlandung aus Sicht der Bodenstation (Juli 1969)
 - [ ] Ein Tag beim Bau der Pyramiden von Gizeh (um 2560 v. Chr.)
 - [ ] Die Sturmflut in Hamburg (Februar 1962)
