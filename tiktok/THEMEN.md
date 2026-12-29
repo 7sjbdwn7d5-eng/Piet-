@@ -53,7 +53,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Der Untergang der Wilhelm Gustloff (Januar 1945)
 - [x] Ein Tag als Lokführer der ersten deutschen Eisenbahn (Nürnberg–Fürth, 1835)
 - [x] Der Große Brand von London (1666)
-- [ ] Die erste Mondlandung aus Sicht der Bodenstation (Juli 1969)
+- [x] Die erste Mondlandung aus Sicht der Bodenstation (Juli 1969)
 - [ ] Ein Tag beim Bau der Pyramiden von Gizeh (um 2560 v. Chr.)
 - [ ] Die Sturmflut in Hamburg (Februar 1962)
 - [ ] Der Fall der Berliner Mauer (9. November 1989)
