@@ -53,13 +53,13 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Der Untergang der Wilhelm Gustloff (Januar 1945)
 - [x] Ein Tag als Lokführer der ersten deutschen Eisenbahn (Nürnberg–Fürth, 1835)
 - [x] Der Große Brand von London (1666)
-- [x] Die erste Mondlandung aus Sicht der Bodenstation (Juli 1969)
-- [ ] Ein Tag beim Bau der Pyramiden von Gizeh (um 2560 v. Chr.)
+- [x] Die erste Mondlandung aus Sicht der Bodenstation (Juli 1969) → `mondlandung2/`
+- [ ] Der erste Motorflug der Brüder Wright (1903)
 - [ ] Die Sturmflut in Hamburg (Februar 1962)
-- [ ] Der Fall der Berliner Mauer (9. November 1989)
-- [ ] Ein Tag als Pony-Express-Reiter (1860)
+- [ ] Bertha Benz und die erste Autofernfahrt (1888)
+- [ ] Ein Tag beim Bau des Panamakanals (um 1910)
 - [ ] Das Erdbeben von Lissabon (1755)
-- [ ] Die Entdeckung des Grabs von Tutanchamun (1922)
+- [ ] Der Fund von Ötzi in den Ötztaler Alpen (1991)
 
 ## Fertig im alten Format „Was wäre, wenn …?"
 - [x] … plötzlich alle Menschen verschwinden? → `menschen-verschwinden/`
