@@ -54,7 +54,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Ein Tag als Lokführer der ersten deutschen Eisenbahn (Nürnberg–Fürth, 1835)
 - [x] Der Große Brand von London (1666)
 - [x] Die erste Mondlandung aus Sicht der Bodenstation (Juli 1969) → `mondlandung2/`
-- [ ] Der erste Motorflug der Brüder Wright (1903)
+- [x] Der erste Motorflug der Brüder Wright (1903) → `wright/`
 - [ ] Die Sturmflut in Hamburg (Februar 1962)
 - [ ] Bertha Benz und die erste Autofernfahrt (1888)
 - [ ] Ein Tag beim Bau des Panamakanals (um 1910)
