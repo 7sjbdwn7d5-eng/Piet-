@@ -55,7 +55,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Der Große Brand von London (1666)
 - [x] Die erste Mondlandung aus Sicht der Bodenstation (Juli 1969) → `mondlandung2/`
 - [x] Der erste Motorflug der Brüder Wright (1903) → `wright/`
-- [ ] Die Sturmflut in Hamburg (Februar 1962)
+- [x] Die Sturmflut in Hamburg (Februar 1962) → `sturmflut/`
 - [ ] Bertha Benz und die erste Autofernfahrt (1888)
 - [ ] Ein Tag beim Bau des Panamakanals (um 1910)
 - [ ] Das Erdbeben von Lissabon (1755)
