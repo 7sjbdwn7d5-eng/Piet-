@@ -56,7 +56,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Die erste Mondlandung aus Sicht der Bodenstation (Juli 1969) → `mondlandung2/`
 - [x] Der erste Motorflug der Brüder Wright (1903) → `wright/`
 - [x] Die Sturmflut in Hamburg (Februar 1962) → `sturmflut/`
-- [ ] Bertha Benz und die erste Autofernfahrt (1888)
+- [x] Bertha Benz und die erste Autofernfahrt (1888) → `berthabenz/`
 - [ ] Ein Tag beim Bau des Panamakanals (um 1910)
 - [ ] Das Erdbeben von Lissabon (1755)
 - [ ] Der Fund von Ötzi in den Ötztaler Alpen (1991)
