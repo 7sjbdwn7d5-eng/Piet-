@@ -57,7 +57,7 @@ Jeden Tag wird das oberste offene Thema produziert und abgehakt. Neue Ideen einf
 - [x] Der erste Motorflug der Brüder Wright (1903) → `wright/`
 - [x] Die Sturmflut in Hamburg (Februar 1962) → `sturmflut/`
 - [x] Bertha Benz und die erste Autofernfahrt (1888) → `berthabenz/`
-- [ ] Ein Tag beim Bau des Panamakanals (um 1910)
+- [x] Ein Tag beim Bau des Panamakanals (um 1910) → `panamakanal/`
 - [ ] Das Erdbeben von Lissabon (1755)
 - [ ] Der Fund von Ötzi in den Ötztaler Alpen (1991)
 
